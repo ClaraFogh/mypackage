@@ -1,11 +1,19 @@
 import numpy as np
 import matplotlib.pyplot as plt
+from collections.abc import Callable
+import numpy.typing
+import typing
 
-def mc_propagation(rng, input, func, n_samples,write=False):
+Distribution = (tuple[typing.Literal["constant"],float] 
+                | tuple[typing.Literal["normal"],float,float] 
+                | tuple[typing.Literal["poisson"],float]
+                | tuple[typing.Literal["emperical"],numpy.typing.ArrayLike])
+
+def mc_propagation(rng: np.random.Generator, data_input: list[Distribution], func: Callable[...,float], n_samples: int, write: bool = False) -> tuple[float,float]:
 
     samples_list = []
 
-    for dist_type, *params in input:
+    for dist_type, *params in data_input:
         
         if dist_type == "constant":
             samples = np.full(n_samples,*params)
@@ -22,6 +30,8 @@ def mc_propagation(rng, input, func, n_samples,write=False):
         elif dist_type == "empirical":
             samples = rng.choice(*params,n_samples)
             samples_list.append(samples)
+        else:
+            raise ValueError(f"Unknown distribution type: {dist_type}")
 
     samples_array = np.array(samples_list)
     
@@ -38,15 +48,15 @@ def mc_propagation(rng, input, func, n_samples,write=False):
 
     if write:
         print()
-        print(f"The mean with std is: {results_mean:.2f} \u00B1 {results_std:.2f}")
+        print(f"The mean is: {results_mean:.2f} \u00B1 {results_std:.2f}")
 
-    return results_mean, results_std
+    return float(results_mean), float(results_std)
 
 
 # test of the code
 
 input2 = [("constant",2),("constant", 3),("normal",10,3)]
-n_samples2 = 4
+n_samples2 = 4.4
 
 rng = np.random.default_rng(2)
 
