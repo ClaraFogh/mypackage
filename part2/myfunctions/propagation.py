@@ -4,6 +4,8 @@ from collections.abc import Callable
 import numpy.typing
 import typing
 
+# MONTE CARLO - ERROR PROPAGATION
+
 Distribution = (tuple[typing.Literal["constant"],float] 
                 | tuple[typing.Literal["normal"],float,float] 
                 | tuple[typing.Literal["poisson"],float]
@@ -16,19 +18,19 @@ def mc_propagation(rng: np.random.Generator, data_input: list[Distribution], fun
     for dist_type, *params in data_input:
         
         if dist_type == "constant":
-            samples = np.full(n_samples,*params)
+            samples = np.full(n_samples,*params)         # type: ignore
             samples_list.append(samples)
 
         elif dist_type == "normal":
-            samples = rng.normal(*params,n_samples)
+            samples = rng.normal(*params,n_samples)      # type: ignore
             samples_list.append(samples)
             
         elif dist_type == "poisson":
-            samples = rng.poisson(*params,n_samples)
+            samples = rng.poisson(*params,n_samples)     # type: ignore
             samples_list.append(samples)
 
         elif dist_type == "empirical":
-            samples = rng.choice(*params,n_samples)
+            samples = rng.choice(*params,n_samples)      # type: ignore
             samples_list.append(samples)
         else:
             raise ValueError(f"Unknown distribution type: {dist_type}")
@@ -41,8 +43,6 @@ def mc_propagation(rng: np.random.Generator, data_input: list[Distribution], fun
         result = func(*values)
         func_results.append(result)
 
-    print(np.array(func_results))
-
     results_mean = np.mean(func_results)
     results_std = np.std(func_results)
 
@@ -52,17 +52,3 @@ def mc_propagation(rng: np.random.Generator, data_input: list[Distribution], fun
 
     return float(results_mean), float(results_std)
 
-
-# test of the code
-
-input2 = [("constant",2),("constant", 3),("normal",10,3)]
-n_samples2 = 4.4
-
-rng = np.random.default_rng(2)
-
-def func2(a,b,c):
-    return a*b+c
-
-mc_propagation(rng,input2,func2,n_samples2,write=True)
-
-print("Hey, I reached this point!")
