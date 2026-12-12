@@ -13,13 +13,20 @@ Distribution = (tuple[typing.Literal["constant"],float]
                 | tuple[typing.Literal["poisson"],float]
                 | tuple[typing.Literal["empirical"],numpy.typing.ArrayLike])
 
-def mc_propagation(rng: np.random.Generator, data_input: list[Distribution], func: Callable[..., float | np.ndarray], n_samples: int, write: bool = False) -> tuple[float,float]:
-    """Performs Monte Carlo simulation in order to propagate uncertainties.\\
+def mc_propagation(
+        rng: np.random.Generator, 
+        data_input: list[Distribution], 
+        func: Callable[..., float | np.ndarray], 
+        n_samples: int, write: bool = False
+        ) -> tuple[float,float]:
+    
+    """Performs Monte Carlo simulation in order to propagate uncertainties.  
     Accepts: constant, normal, poisson and empirical distribution types.
     
     Args:
         rng: Random number generator that should have a seed for reproducibility.
-        data_input: List of tuples containing information on each type of distribution from which to draw samples.
+        data_input: List of tuples containing information on each type of  
+                distribution from which to draw samples.
         func: Function to calculate result based on samples.
         n_sample: Number of samples to take for each distribution.
         write: Determines whether to print resulting mean and uncertainty.
@@ -28,7 +35,15 @@ def mc_propagation(rng: np.random.Generator, data_input: list[Distribution], fun
         Tuple containing the resulting mean and standard deviation.
     
     Raises:
-        ValueError: If unknown distribution type is passed.s
+        ValueError: If unknown distribution type is passed.
+
+    Examples:
+    >>> rng = np.random.default_rng(42)
+    >>> input = [("normal", 10, 2), ("poisson", 4)]
+    >>> def func(a,b):
+    ...    return a*b
+    >>> mc_propagation(rng, input, func, 1000)
+    (39.1824271384842, 21.473278989802957)
     """
     samples_list = []
 
@@ -69,7 +84,8 @@ def mc_propagation(rng: np.random.Generator, data_input: list[Distribution], fun
 
     return float(results_mean), float(results_std)
 
-# CURVE_FITTING FUNCTION
+
+# CURVE_FITTING FUNCTION (just for fun)
 
 def auto_fitting(x_data: np.ndarray, y_data: np.ndarray, sigma_x: np.ndarray | None, sigma_y: np.ndarray, func: Callable[..., float | np.ndarray], p0: tuple[float,...] | None = None, maxfev: int = 0, plot: bool = True) -> tuple[np.ndarray,np.ndarray,np.ndarray]:
     """Automatically performs a curve_fit. Works both with and without an x-error.
