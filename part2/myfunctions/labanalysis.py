@@ -8,7 +8,8 @@ import scipy as sp
 
 # MONTE CARLO - ERROR PROPAGATION
 
-Distribution = (tuple[typing.Literal["constant"],float] 
+Distribution = (tuple[typing.Literal["constant"],float]
+                | tuple[typing.Literal["uniform"],float,float] 
                 | tuple[typing.Literal["normal"],float,float] 
                 | tuple[typing.Literal["poisson"],float]
                 | tuple[typing.Literal["empirical"],numpy.typing.ArrayLike])
@@ -19,7 +20,7 @@ def mc_propagation(
         func: Callable[..., float | np.ndarray], 
         n_samples: int, 
         write: bool = False,
-        rounding: str | None = None
+        rounding: str | None = ".2f"
         ) -> tuple[float,float]:
     
     """Performs Monte Carlo simulation in order to propagate uncertainties.  
@@ -63,6 +64,10 @@ def mc_propagation(
             
         elif dist_type == "poisson":
             samples = rng.poisson(*params,n_samples)     # type: ignore
+            samples_list.append(samples)
+
+        elif dist_type == "uniform":
+            samples = rng.uniform(*params,n_samples)     # type: ignore
             samples_list.append(samples)
 
         elif dist_type == "empirical":
