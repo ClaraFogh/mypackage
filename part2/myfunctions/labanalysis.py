@@ -17,7 +17,9 @@ def mc_propagation(
         rng: np.random.Generator, 
         data_input: list[Distribution], 
         func: Callable[..., float | np.ndarray], 
-        n_samples: int, write: bool = False
+        n_samples: int, 
+        write: bool = False,
+        rounding: str | None = None
         ) -> tuple[float,float]:
     
     """Performs Monte Carlo simulation in order to propagate uncertainties.  
@@ -30,6 +32,8 @@ def mc_propagation(
         func: Function to calculate result based on samples.
         n_sample: Number of samples to take for each distribution.
         write: Determines whether to print resulting mean and uncertainty.
+        rounding: Determines how to round the mean and std in the printed string.  
+                Default is set to None.
     
     Returns:
         Tuple containing the resulting mean and standard deviation.
@@ -80,7 +84,7 @@ def mc_propagation(
 
     if write:
         print()
-        print(f"The mean is: {results_mean:.2f} \u00B1 {results_std:.2f}")
+        print(f"The mean is: {results_mean:{rounding}} \u00B1 {results_std:{rounding}}")
 
     return float(results_mean), float(results_std)
 
