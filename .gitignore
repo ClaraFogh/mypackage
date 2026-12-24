@@ -1,3 +1,8 @@
-**/__pycache__/ # don't track machine-specific python compilation files
-**/*.egg-info/ # don't tack machine-specific package installation files
-.vscode/ # don't track project-specific VS Code settings
+# Don't track Python compilation files
+**/__pycache__/
+
+# Don't track generated package installation metadata
+**/*.egg-info/
+
+# Don't track project-specific VS Code settings
+.vscode/
