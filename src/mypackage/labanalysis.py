@@ -10,7 +10,7 @@ import scipy as sp
 
 def mc_propagation(
         rng: np.random.Generator,
-        inputs,#: list[INSERT NAME OF PARENT CLASSES],      ######################## SHOULD BE CHANGED!!!!!!!!!!!!!!!!!!
+        inputs: list[RandomInput],
         func: Callable[..., float | np.ndarray],
         n_samples: int,
         write: bool = False,
@@ -18,8 +18,7 @@ def mc_propagation(
         ) -> tuple[float,float]:
 
     """Performs Monte Carlo simulation in order to propagate uncertainties.  
-    Accepts instances of classes that inherit from one of the following classes:  
-                                                                                            ######################## SHOULD BE CHANGED!!!!!!!!!!!!!!!!!!
+    Accepts instances of classes that inherit from the RandomInput class.  
 
     Args:
         rng: Random number generator that should have a seed for reproducibility.
