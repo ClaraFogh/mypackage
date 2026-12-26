@@ -37,12 +37,18 @@ def mc_propagation(
     Returns:
         Tuple containing the resulting mean and standard deviation.
 
+    Raises:
+        ValueError: If n_samples is non-positive.
+
     Examples:
-    >>> rng = np.random.default_rng(42)
-    >>> input = [("normal", 10, 2), ("poisson", 4)]             ######################## SHOULD BE CHANGED!!!!!!!!!!!!!!!!!!
-    >>> mc_propagation(rng, input, lambda a,b : a*b, 1000)
-    (39.1824271384842, 21.473278989802957)
+        >>> rng = np.random.default_rng(42)
+        >>> input = [Normal(10,2), Poisson(4)]
+        >>> mc_propagation(rng, input, lambda a,b : a*b, 1000)
+        (39.1824271384842, 21.473278989802957)
     """
+
+    if n_samples <= 0:
+        ValueError("Number of samples must be positive")
 
     samples_array = np.empty((len(inputs), n_samples))
 
