@@ -6,6 +6,10 @@ import numpy as np
 import matplotlib.pyplot as plt
 import scipy as sp
 
+from mypackage.kinds import RandomInput
+
+__all__ = ["mc_propagation", "auto_fitting"]
+
 # MONTE CARLO - ERROR PROPAGATION
 
 def mc_propagation(
