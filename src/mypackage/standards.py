@@ -2,6 +2,8 @@ import numpy as np
 
 from mypackage.kinds import RandomInput
 
+__all__ = ["Normal", "Uniform", "Poisson", "Binomial"]
+
 class Normal(RandomInput):
     """Represents a normal distribution with a given mean and standard deviation.
 
@@ -14,17 +16,16 @@ class Normal(RandomInput):
         self.mean = mean
         self.std = std
 
-    def sample(self, rng: np.random.Generator, n_samples: int) -> np.ndarray:
-        """Draws samples from the normal distribution.
+    def sample(self, rng: np.random.Generator) -> float:
+        """Draws a sample from the normal distribution.
 
         Args:
             rng: Random number generator.
-            n_samples: Number of samples to be drawn.
 
         Returns:
-            One-dimensional Numpy array containing n_samples sampled values.
+            A single sample from the distribution.
         """
-        return rng.normal(self.mean, self.std, size = n_samples)
+        return rng.normal(self.mean, self.std)
 
 
 class Uniform(RandomInput):
@@ -40,17 +41,16 @@ class Uniform(RandomInput):
         self.low = low
         self.high = high
 
-    def sample(self, rng: np.random.Generator, n_samples: int) -> np.ndarray:
-        """Draws samples from the uniform distribution.
+    def sample(self, rng: np.random.Generator) -> float:
+        """Draws a sample from the uniform distribution.
 
         Args:
             rng: Random number generator.
-            n_samples: Number of samples to be drawn.
 
         Returns:
-            One-dimensional Numpy array containing n_samples sampled values.
+            A single sample from the distribution.
         """
-        return rng.uniform(self.low, self.high, size = n_samples)
+        return rng.uniform(self.low, self.high)
 
 
 class Poisson(RandomInput):
@@ -64,18 +64,16 @@ class Poisson(RandomInput):
     def __init__(self, lam: float) -> None:
         self.lam = lam
 
-    def sample(self, rng: np.random.Generator, n_samples: int) -> np.ndarray:
-        """Draws samples from the Poisson distribution.
+    def sample(self, rng: np.random.Generator) -> int:
+        """Draws a sample from the Poisson distribution.
 
         Args:
             rng: Random number generator.
-            n_samples: Number of samples to be drawn.
 
         Returns:
-            One-dimensional Numpy array containing n_samples sampled
-            integer values.
+            A single sample from the distribution.
         """
-        return rng.poisson(self.lam, size = n_samples)
+        return rng.poisson(self.lam)
 
 
 class Binomial(RandomInput):
@@ -92,15 +90,13 @@ class Binomial(RandomInput):
         self.n = n
         self.p = p
 
-    def sample(self, rng: np.random.Generator, n_samples: int) -> np.ndarray:
-        """Draws samples from the binomial distribution.
+    def sample(self, rng: np.random.Generator) -> int:
+        """Draws a sample from the binomial distribution.
 
         Args:
             rng: Random number generator.
-            n_samples: Number of samples to be drawn.
 
         Returns:
-            One-dimensional Numpy array containing n_samples sampled  
-            integers.
+            A single sample from the distribution.
         """
-        return rng.binomial(self.n, self.p, size = n_samples)
+        return rng.binomial(self.n, self.p)
