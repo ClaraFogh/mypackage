@@ -1,5 +1,6 @@
 from collections.abc import Callable
 from typing import Any
+from numpy.typing import ArrayLike
 import numpy as np
 
 __all__ = ["RandomInput", "Constant", "Empirical", "Model"]
@@ -47,20 +48,21 @@ class Empirical(RandomInput):
     """Represents a distribution based on empirical sample data.
     
     Attributes:
-        data_array: The empirical data from which to sample.
+        data_array: The empirical data from which to sample.  
+            Must be a non-empty collection of measurements or observations.
     """
 
-    def __init__(self, data_array: np.ndarray) -> None:
+    def __init__(self, data_array: ArrayLike) -> None:
         self.data_array = data_array
 
     def sample(self, rng: np.random.Generator) -> Any:
-        """Draws a sample from the given data array with replacement.
+        """Draws a sample from the given data with replacement.
         
         Args:
             rng: Random number generator.
                     
         Returns:
-            A sample drawn from the data array.
+            A sample drawn from the data.
         """
         return rng.choice(self.data_array)
 

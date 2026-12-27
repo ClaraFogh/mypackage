@@ -1,6 +1,4 @@
 from collections.abc import Callable
-import numpy.typing
-import typing
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -18,37 +16,41 @@ def mc_propagation(
         func: Callable[..., float | np.ndarray],
         n_samples: int,
         write: bool = False,
-        rounding: str | None = ".2f"
-        ) -> tuple[float,float]:
+        rounding: str = ".2f"
+        ) -> tuple[float,float, list[float]]:
 
     """Performs Monte Carlo simulation in order to propagate uncertainties.  
     Accepts instances of classes that inherit from the RandomInput class.  
 
     Args:
         rng: Random number generator that should have a seed for reproducibility.
-        data_input: List of class instances containing information on each type of  
+        inputs: List of class instances containing information on each type of  
                 input from which to draw samples. Must contain a `sample` method.
         func: Function to calculate result based on samples.
-        n_sample: Number of samples to take for each input.
+        n_samples: Number of samples to take for each input.
         write: Determines whether to print resulting mean and uncertainty.
         rounding: Determines how to round the mean and std in the printed string.  
                 Default is set to two decimal points.
 
     Returns:
-        Tuple containing the resulting mean and standard deviation.
+        Tuple containing the resulting mean, standard deviation and a list  
+            of all the results calculated by using the given function.
 
     Raises:
         ValueError: If n_samples is non-positive.
 
     Examples:
+        >>> from mypackage import Normal, Poisson, mc_propagation
+        >>> import numpy as np
         >>> rng = np.random.default_rng(42)
         >>> input = [Normal(10,2), Poisson(4)]
-        >>> mc_propagation(rng, input, lambda a,b : a*b, 1000)
-        (39.1824271384842, 21.473278989802957)
+        >>> mean, std, result_array = mc_propagation(rng, input, lambda a,b : a*b, 1000)
+        >>> print(mean, std)
+        39.53683812043954 21.890370566455776
     """
 
     if n_samples <= 0:
-        ValueError("Number of samples must be positive")
+       raise ValueError("Number of samples must be positive")
 
     func_results = []
 
@@ -70,7 +72,7 @@ def mc_propagation(
         print()
         print(f"The mean is: {results_mean:{rounding}} \u00B1 {results_std:{rounding}}")
 
-    return float(results_mean), float(results_std)
+    return float(results_mean), float(results_std), func_results
 
 # CURVE_FITTING FUNCTION (just for fun)
 
