@@ -6,7 +6,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import scipy as sp
 
-from mypackage.kinds import RandomInput
+from .kinds import RandomInput
 
 __all__ = ["mc_propagation", "auto_fitting"]
 
@@ -27,11 +27,11 @@ def mc_propagation(
     Args:
         rng: Random number generator that should have a seed for reproducibility.
         data_input: List of class instances containing information on each type of  
-                distribution from which to draw samples. Must contain a `sample` method.
+                input from which to draw samples. Must contain a `sample` method.
         func: Function to calculate result based on samples.
-        n_sample: Number of samples to take for each distribution.
+        n_sample: Number of samples to take for each input.
         write: Determines whether to print resulting mean and uncertainty.
-        rounding: Determines how to round the mean and std in the printed string.
+        rounding: Determines how to round the mean and std in the printed string.  
                 Default is set to two decimal points.
 
     Returns:
@@ -50,14 +50,19 @@ def mc_propagation(
     if n_samples <= 0:
         ValueError("Number of samples must be positive")
 
-    samples_array = np.empty((len(inputs), n_samples))
+    func_results = []
 
-    for i, input in enumerate(inputs):
-        sample = input.sample(rng, n_samples)
-        samples_array[i] = sample
-
-    func_results = func(*samples_array)
-
+    for _i in range(n_samples):
+        
+        samples_list = []
+        
+        for input in inputs:
+            sample = input.sample(rng)
+            samples_list.append(sample)
+        print(samples_list)
+        result = func(*samples_list)
+        func_results.append(result)
+    print(func_results)
     results_mean = np.mean(func_results)
     results_std = np.std(func_results)
 
@@ -66,7 +71,6 @@ def mc_propagation(
         print(f"The mean is: {results_mean:{rounding}} \u00B1 {results_std:{rounding}}")
 
     return float(results_mean), float(results_std)
-
 
 # CURVE_FITTING FUNCTION (just for fun)
 
