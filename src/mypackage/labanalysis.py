@@ -59,10 +59,10 @@ def mc_propagation(
         for input in inputs:
             sample = input.sample(rng)
             samples_list.append(sample)
-        print(samples_list)
+
         result = func(*samples_list)
         func_results.append(result)
-    print(func_results)
+
     results_mean = np.mean(func_results)
     results_std = np.std(func_results)
 
